@@ -1,0 +1,211 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import PackageCatalog from '../components/PackageCatalog.astro';
+import CostEstimator from '../components/CostEstimator.astro';
+import GalleryFaq from '../components/GalleryFaq.astro';
+import Icon from '../components/Icon.astro';
+import { VALUE_PROPS, CLIENT_LOGOS, TESTIMONIALS, SITE } from '../data/site';
+import { DESTINATIONS } from '../data/destinations';
+import { ARTICLES } from '../data/articles';
+---
+
+<Layout currentPath="/">
+  <!-- 1. Hero Section (Gambar sebelah kiri, Headline & Dual CTA sebelah kanan) -->
+  <Hero />
+
+  <!-- 2. Mengapa Memilih Kami (Value Proposition - PRD 5.4) -->
+  <section class="py-14 sm:py-16 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {VALUE_PROPS.map((item) => (
+          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 space-y-3 hover:border-emerald-300 transition-colors">
+            <span class="w-11 h-11 rounded-xl bg-[#062540] text-[#f1c232] flex items-center justify-center">
+              <Icon name={item.icon} class="w-5 h-5" />
+            </span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">{item.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Katalog Paket Outbound (PRD 5.2) -->
+  <PackageCatalog />
+
+  <!-- 4. Simulasi / Estimasi Biaya Interaktif (PRD 5.3) -->
+  <CostEstimator />
+
+  <!-- 5. Destinasi Populer -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            Destinasi Unggulan
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Lokasi Outbound Strategis &amp; Sejuk
+          </h2>
+        </div>
+        <a href="/destinasi" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
+          <span>Jelajahi Semua Lokasi</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+        {DESTINATIONS.map((dest) => (
+          <a
+            href={`/destinasi#${dest.id}`}
+            class="group relative rounded-2xl overflow-hidden h-64 bg-slate-900 flex flex-col justify-end p-5 shadow-sm hover:shadow-xl transition-all"
+          >
+            <img
+              src={dest.image}
+              alt={dest.name}
+              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+            <div class="relative z-10 space-y-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#f1c232]">
+                {dest.region}
+              </span>
+              <h3 class="text-lg font-bold text-white leading-tight">{dest.name}</h3>
+              <p class="text-xs text-slate-200">{dest.travelTime}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Klien & Testimoni (Social Proof - PRD 5.5) -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-14">
+      <div class="text-center space-y-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">
+          Dipercaya oleh Perusahaan, BUMN, Universitas &amp; Instansi Pemerintah
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {CLIENT_LOGOS.map((client) => (
+            <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center text-center">
+              {client}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {TESTIMONIALS.map((t) => (
+          <blockquote class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between gap-5">
+            <p class="text-sm text-slate-700 leading-relaxed italic">
+              &ldquo;{t.quote}&rdquo;
+            </p>
+            <footer class="flex items-center gap-3.5 pt-4 border-t border-slate-200/80">
+              <img src={t.image} alt={t.name} class="w-12 h-12 rounded-full object-cover shrink-0 border border-slate-300" loading="lazy" />
+              <div>
+                <p class="text-sm font-bold text-slate-900">{t.name}</p>
+                <p class="text-xs text-slate-600">{t.role}</p>
+                <p class="text-[11px] font-semibold text-emerald-700 mt-0.5">{t.event}</p>
+              </div>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Galeri Dokumentasi & FAQ (PRD 5.6) -->
+  <GalleryFaq />
+
+  <!-- 8. Artikel & Panduan Outbound Terbaru -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            Artikel &amp; Edukasi
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Tips Outbound &amp; Rekomendasi Tempat
+          </h2>
+        </div>
+        <a href="/artikel" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
+          <span>Baca Semua Artikel</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {ARTICLES.map((article) => (
+          <article class="rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col hover:shadow-lg transition-shadow group">
+            <a href={`/artikel/${article.slug}`} class="block h-44 overflow-hidden bg-slate-200">
+              <img
+                src={article.image}
+                alt={article.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </a>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-semibold">
+                  <span class="text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                    {article.category}
+                  </span>
+                  <span class="text-slate-400">{article.readTime}</span>
+                </div>
+                <a href={`/artikel/${article.slug}`}>
+                  <h3 class="text-base font-bold text-slate-900 leading-snug group-hover:text-emerald-700 transition-colors">
+                    {article.title}
+                  </h3>
+                </a>
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                  {article.excerpt}
+                </p>
+              </div>
+              <a
+                href={`/artikel/${article.slug}`}
+                class="text-xs font-bold text-[#062540] hover:text-emerald-700 inline-flex items-center gap-1"
+              >
+                <span>Baca Selengkapnya</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Penutup -->
+  <section class="py-14 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 text-center space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+        Siap Merancang Agenda Outbound Terbaik untuk Tim Anda?
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+        Konsultasikan kebutuhan peserta, tanggal acara, dan target kegiatan secara gratis bersama tim program kami.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+        <a
+          href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent('Halo Admin NusaKarsa, saya ingin konsultasi gratis rencana outbound kami.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold px-7 py-3.5 text-sm sm:text-base shadow-md"
+        >
+          <Icon name="whatsapp" class="w-5 h-5" />
+          <span>Konsultasi Gratis Sekarang</span>
+        </a>
+        <a
+          href="/paket"
+          class="inline-flex items-center justify-center rounded-full bg-[#062540] hover:bg-[#0a3a63] text-white font-semibold px-7 py-3.5 text-sm sm:text-base"
+        >
+          Lihat Katalog Lengkap
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

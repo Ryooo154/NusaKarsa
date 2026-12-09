@@ -1,0 +1,263 @@
+---
+import { PACKAGES } from '../data/packages';
+import { DESTINATIONS } from '../data/destinations';
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="simulasi" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-[#062540] text-white p-6 sm:p-10 lg:p-12 shadow-xl overflow-hidden relative">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#f1c232]/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Form Konfigurasi -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-2">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#f1c232]">
+              Kalkulator Custom
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Simulasi &amp; Estimasi Biaya Outbound
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300">
+              Hitung perkiraan anggaran kegiatan Anda secara instan, lalu kirim rinciannya langsung ke WhatsApp Admin kami.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div>
+              <label for="calc-package" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Jenis Kegiatan
+              </label>
+              <select
+                id="calc-package"
+                class="w-full rounded-xl bg-white/10 border border-white/20 text-white px-4 py-3 text-sm focus:outline-none focus:border-[#f1c232]"
+              >
+                {PACKAGES.map((pkg) => (
+                  <option value={pkg.priceFrom} data-name={pkg.title} class="text-slate-900">
+                    {pkg.title} ({pkg.priceDisplay}/pax)
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="calc-location" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                Lokasi Diinginkan
+              </label>
+              <select
+                id="calc-location"
+                class="w-full rounded-xl bg-white/10 border border-white/20 text-white px-4 py-3 text-sm focus:outline-none focus:border-[#f1c232]"
+              >
+                {DESTINATIONS.map((dest) => (
+                  <option value={dest.name} class="text-slate-900">
+                    {dest.name} ({dest.region})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="calc-pax-range" class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Perkiraan Jumlah Peserta
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="calc-pax-input"
+                  type="number"
+                  min="20"
+                  max="500"
+                  value="50"
+                  class="w-20 rounded-lg bg-white/10 border border-white/20 text-center text-sm font-bold text-[#f1c232] py-1 px-2 focus:outline-none"
+                />
+                <span class="text-xs text-slate-300">Pax</span>
+              </div>
+            </div>
+            <input
+              id="calc-pax-range"
+              type="range"
+              min="20"
+              max="500"
+              step="5"
+              value="50"
+              class="w-full accent-[#f1c232] cursor-pointer"
+            />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>20 Pax</span>
+              <span>150 Pax</span>
+              <span>300 Pax</span>
+              <span>500 Pax</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Kebutuhan Tambahan (Opsional)
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/15 px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                <input type="checkbox" class="calc-addon accent-[#f1c232] w-4 h-4" value="220000" data-label="Penginapan / Resort 2D1N" />
+                <span class="text-sm">
+                  <strong class="block font-semibold text-white">Penginapan / Resort</strong>
+                  <span class="text-xs text-slate-300">+Rp 220.000/pax</span>
+                </span>
+              </label>
+
+              <label class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/15 px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                <input type="checkbox" class="calc-addon accent-[#f1c232] w-4 h-4" value="95000" data-label="Transportasi Bus Pariwisata" />
+                <span class="text-sm">
+                  <strong class="block font-semibold text-white">Transportasi / Bus</strong>
+                  <span class="text-xs text-slate-300">+Rp 95.000/pax</span>
+                </span>
+              </label>
+
+              <label class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/15 px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                <input type="checkbox" class="calc-addon accent-[#f1c232] w-4 h-4" value="75000" data-label="Kaos / Merchandise Custom" />
+                <span class="text-sm">
+                  <strong class="block font-semibold text-white">Kaos / Merchandise</strong>
+                  <span class="text-xs text-slate-300">+Rp 75.000/pax</span>
+                </span>
+              </label>
+
+              <label class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/15 px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                <input type="checkbox" class="calc-addon accent-[#f1c232] w-4 h-4" value="65000" data-label="Makan Tambahan / BBQ Malam" />
+                <span class="text-sm">
+                  <strong class="block font-semibold text-white">Makan Tambahan / BBQ</strong>
+                  <span class="text-xs text-slate-300">+Rp 65.000/pax</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Estimasi -->
+        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-lg space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <h3 class="text-lg font-extrabold text-slate-900">Ringkasan Estimasi</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">
+              Harga Estimasi
+            </span>
+          </div>
+
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Paket:</dt>
+              <dd id="summary-pkg" class="font-semibold text-right text-slate-900">Corporate Team Building &amp; Synergy</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Lokasi:</dt>
+              <dd id="summary-loc" class="font-semibold text-right text-slate-900">Batu &amp; Malang</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Jumlah Peserta:</dt>
+              <dd id="summary-pax" class="font-semibold text-right text-slate-900">50 Pax</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Tambahan:</dt>
+              <dd id="summary-addons" class="font-medium text-right text-slate-700">Tidak ada</dd>
+            </div>
+          </dl>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Estimasi / Pax</span>
+              <span id="summary-per-pax" class="text-base font-bold text-emerald-700">Rp 185.000</span>
+            </div>
+            <div class="flex items-baseline justify-between pt-2 border-t border-slate-200">
+              <span class="text-sm font-bold text-slate-800">Total Perkiraan</span>
+              <span id="summary-total" class="text-2xl font-extrabold text-[#062540]">Rp 9.250.000</span>
+            </div>
+          </div>
+
+          <a
+            id="calc-wa-btn"
+            href={`https://wa.me/${SITE.whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold py-3.5 px-5 text-sm sm:text-base shadow-md transition-all"
+          >
+            <Icon name="whatsapp" class="w-5 h-5" />
+            <span>Kirim Rincian ke WhatsApp</span>
+          </a>
+
+          <p class="text-[11px] text-slate-500 text-center leading-relaxed">
+            *Harga final menyesuaikan tanggal keberangkatan, ketersediaan venue, dan diskon rombongan di atas 80 pax.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ waNumber: SITE.whatsappNumber }}>
+  const pkgSelect = document.getElementById('calc-package');
+  const locSelect = document.getElementById('calc-location');
+  const paxRange = document.getElementById('calc-pax-range');
+  const paxInput = document.getElementById('calc-pax-input');
+  const addonChecks = document.querySelectorAll('.calc-addon');
+
+  const summaryPkg = document.getElementById('summary-pkg');
+  const summaryLoc = document.getElementById('summary-loc');
+  const summaryPax = document.getElementById('summary-pax');
+  const summaryAddons = document.getElementById('summary-addons');
+  const summaryPerPax = document.getElementById('summary-per-pax');
+  const summaryTotal = document.getElementById('summary-total');
+  const waBtn = document.getElementById('calc-wa-btn');
+
+  const formatRupiah = (n) =>
+    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+
+  function recalculate() {
+    if (!pkgSelect || !locSelect || !paxInput) return;
+
+    const selectedOption = pkgSelect.options[pkgSelect.selectedIndex];
+    const pkgName = selectedOption.getAttribute('data-name') || selectedOption.textContent;
+    const basePrice = Number(pkgSelect.value) || 185000;
+    const location = locSelect.value || 'Batu & Malang';
+    const pax = Math.max(20, Math.min(500, Number(paxInput.value) || 50));
+
+    let addonCost = 0;
+    const selectedAddons = [];
+    addonChecks.forEach((cb) => {
+      if (cb.checked) {
+        addonCost += Number(cb.value) || 0;
+        const lbl = cb.getAttribute('data-label');
+        if (lbl) selectedAddons.push(lbl);
+      }
+    });
+
+    const perPax = basePrice + addonCost;
+    const total = perPax * pax;
+
+    if (summaryPkg) summaryPkg.textContent = pkgName;
+    if (summaryLoc) summaryLoc.textContent = location;
+    if (summaryPax) summaryPax.textContent = `${pax} Pax`;
+    if (summaryAddons) summaryAddons.textContent = selectedAddons.length ? selectedAddons.join(', ') : 'Tidak ada';
+    if (summaryPerPax) summaryPerPax.textContent = formatRupiah(perPax);
+    if (summaryTotal) summaryTotal.textContent = formatRupiah(total);
+
+    if (waBtn) {
+      const msg = `Halo Admin NusaKarsa Outbound, saya ingin meminta penawaran resmi berdasarkan simulasi berikut:%0A- Paket: ${encodeURIComponent(pkgName)}%0A- Lokasi: ${encodeURIComponent(location)}%0A- Jumlah Peserta: ${pax} orang%0A- Tambahan: ${encodeURIComponent(selectedAddons.length ? selectedAddons.join(', ') : 'Tanpa tambahan')}%0A- Estimasi Total: ${encodeURIComponent(formatRupiah(total))}`;
+      waBtn.setAttribute('href', `https://wa.me/${waNumber}?text=${msg}`);
+    }
+  }
+
+  paxRange?.addEventListener('input', () => {
+    if (paxInput && paxRange) paxInput.value = paxRange.value;
+    recalculate();
+  });
+
+  paxInput?.addEventListener('input', () => {
+    if (paxRange && paxInput) paxRange.value = paxInput.value;
+    recalculate();
+  });
+
+  pkgSelect?.addEventListener('change', recalculate);
+  locSelect?.addEventListener('change', recalculate);
+  addonChecks.forEach((cb) => cb.addEventListener('change', recalculate));
+
+  recalculate();
+</script>

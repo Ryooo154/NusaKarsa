@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { VALUE_PROPS, SITE } from '../data/site';
+---
+
+<Layout
+  title="Tentang Kami — NusaKarsa Outbound"
+  description="Profil perusahaan penyedia jasa outbound & team building profesional dengan legalitas resmi dan fasilitator bersertifikat BNSP."
+  currentPath="/tentang"
+>
+  <section class="bg-[#062540] text-white pt-28 sm:pt-32 pb-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-4">
+      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-300 flex items-center gap-2">
+        <a href="/" class="hover:text-[#f1c232]">Beranda</a>
+        <span>/</span>
+        <span class="text-[#f1c232] font-semibold">Tentang Kami</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+        Tentang NusaKarsa Outbound
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+        Menghadirkan experiential learning berdampak tinggi yang menggabungkan metodologi psikologi tim, rekreasi alam, dan standar keselamatan berkelas.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden shadow-lg border border-slate-200">
+          <img src="/images/hero-outbound.jpg" alt="Tim Fasilitator dan Peserta NusaKarsa Outbound" class="w-full h-72 sm:h-96 object-cover" />
+        </div>
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            Profil &amp; Legalitas
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Lebih dari Sekadar Permainan, Kami Membangun Budaya Kerja Solid
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Berdiri sejak 2016 di Kota Batu dan terus berkembang ke Jawa Barat serta D.I. Yogyakarta, NusaKarsa Outbound beroperasi di bawah badan usaha resmi yang siap melayani pengadaan B2B, BUMN, instansi pemerintah (SPK / e-Faktur PPN), maupun institusi pendidikan.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" class="w-5 h-5 text-emerald-600 shrink-0" />
+              <span>Badan Usaha Resmi (PT / PKP) — Mendukung dokumen penawaran, kontrak kerja, &amp; faktur pajak.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" class="w-5 h-5 text-emerald-600 shrink-0" />
+              <span>Tim Trainer Utama tersertifikasi Kepemanduan Outbound BNSP &amp; Pertolongan Pertama (First Aid).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" class="w-5 h-5 text-emerald-600 shrink-0" />
+              <span>Asuransi kecelakaan kegiatan wisata untuk setiap peserta aktif di lapangan.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {VALUE_PROPS.map((item) => (
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-3">
+            <span class="w-11 h-11 rounded-xl bg-[#062540] text-[#f1c232] flex items-center justify-center">
+              <Icon name={item.icon} class="w-5 h-5" />
+            </span>
+            <h3 class="text-base font-bold text-slate-900">{item.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="rounded-3xl bg-[#062540] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <h3 class="text-xl sm:text-2xl font-extrabold">Ingin Mengundang Kami untuk Presentasi Proposal?</h3>
+          <p class="text-sm text-slate-300">Tim kami siap mengirimkan company profile &amp; penawaran resmi dalam 1x24 jam.</p>
+        </div>
+        <a
+          href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent('Halo Admin NusaKarsa, kami membutuhkan Company Profile & Proposal Outbound resmi.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold px-6 py-3.5 text-sm"
+        >
+          <Icon name="whatsapp" class="w-5 h-5" />
+          <span>Minta Company Profile</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

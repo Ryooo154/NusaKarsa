@@ -1,0 +1,395 @@
+---
+import { SITE, NAV_PACKAGES, NAV_DESTINATIONS } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+
+const whatsappQuickUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin NusaKarsa Outbound, saya ingin konsultasi gratis mengenai rencana kegiatan outbound.'
+)}`;
+---
+
+<header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 lg:pt-4 pointer-events-none">
+  <nav
+    id="main-navbar"
+    aria-label="Navigasi Utama"
+    class="navbar-pill max-w-[1320px] mx-auto rounded-full px-4 sm:px-6 lg:px-7 py-3 lg:py-2 flex items-center justify-between gap-4 pointer-events-auto"
+  >
+    <!-- Sisi Kiri: Brand Identity -->
+    <a href="/" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+      <span class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-amber-400 flex items-center justify-center shadow-inner shrink-0">
+        <svg class="w-5 h-5 text-[#060606]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="text-white font-extrabold tracking-wider text-sm sm:text-base uppercase group-hover:text-[#f1c232] transition-colors">
+          {SITE.brandName}
+        </span>
+        <span class="text-[10px] text-slate-400 tracking-wide hidden sm:block mt-0.5">
+          Outbound &amp; Team Building
+        </span>
+      </span>
+    </a>
+
+    <!-- Sisi Tengah: Menu Navigasi Utama (Desktop >= xl) -->
+    <ul class="hidden xl:flex items-center gap-0.5 2xl:gap-1 text-sm 2xl:text-[15px] font-normal text-[#dcdcdc] whitespace-nowrap">
+      <li>
+        <a
+          href="/"
+          class:list={[
+            'px-2.5 2xl:px-3.5 py-2.5 rounded-full transition-colors duration-200 hover:text-[#f1c232] whitespace-nowrap',
+            isActive('/') ? 'text-[#f1c232] font-medium' : 'text-[#dcdcdc]',
+          ]}
+        >
+          Beranda
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="/tentang"
+          class:list={[
+            'px-2.5 2xl:px-3.5 py-2.5 rounded-full transition-colors duration-200 hover:text-[#f1c232] whitespace-nowrap',
+            isActive('/tentang') ? 'text-[#f1c232] font-medium' : 'text-[#dcdcdc]',
+          ]}
+        >
+          Tentang Kami
+        </a>
+      </li>
+
+      <!-- Dropdown Paket Outbound (PRD 4.1) -->
+      <li class="relative group">
+        <a
+          href="/paket"
+          class:list={[
+            'inline-flex items-center gap-1 px-2.5 2xl:px-3.5 py-2.5 rounded-full transition-colors duration-200 hover:text-[#f1c232] whitespace-nowrap',
+            isActive('/paket') ? 'text-[#f1c232] font-medium' : 'text-[#dcdcdc]',
+          ]}
+        >
+          <span>Paket Outbound</span>
+          <Icon name="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
+        </a>
+
+        <div class="nav-dropdown-panel absolute left-0 top-full pt-3 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 min-w-[360px] rounded-xl overflow-hidden border border-white/10">
+          <div class="p-2.5 space-y-1">
+            {NAV_PACKAGES.map((item) => (
+              <a
+                href={item.href}
+                class="flex items-start gap-3 p-2.5 rounded-lg text-left hover:bg-white/10 transition-colors group/item"
+              >
+                <span class="w-9 h-9 rounded-lg bg-[#f1c232]/15 text-[#f1c232] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon name={item.icon} class="w-4 h-4" />
+                </span>
+                <span>
+                  <span class="block text-sm font-semibold text-white group-hover/item:text-[#f1c232] transition-colors">
+                    {item.label}
+                  </span>
+                  <span class="block text-xs text-slate-300 leading-snug mt-0.5">
+                    {item.description}
+                  </span>
+                </span>
+              </a>
+            ))}
+            <div class="pt-1.5 mt-1.5 border-t border-white/10">
+              <a
+                href="/paket"
+                class="flex items-center justify-between px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#f1c232] hover:bg-white/5 rounded-lg transition-colors"
+              >
+                <span>Lihat Semua Katalog Paket</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Dropdown Destinasi / Lokasi (PRD 4.1) -->
+      <li class="relative group">
+        <a
+          href="/destinasi"
+          class:list={[
+            'inline-flex items-center gap-1 px-2.5 2xl:px-3.5 py-2.5 rounded-full transition-colors duration-200 hover:text-[#f1c232] whitespace-nowrap',
+            isActive('/destinasi') ? 'text-[#f1c232] font-medium' : 'text-[#dcdcdc]',
+          ]}
+        >
+          <span>Destinasi / Lokasi</span>
+          <Icon name="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
+        </a>
+
+        <div class="nav-dropdown-panel absolute left-0 top-full pt-3 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 min-w-[330px] rounded-xl overflow-hidden border border-white/10">
+          <div class="p-2.5 space-y-1">
+            {NAV_DESTINATIONS.map((item) => (
+              <a
+                href={item.href}
+                class="flex items-start gap-3 p-2.5 rounded-lg text-left hover:bg-white/10 transition-colors group/item"
+              >
+                <span class="w-8 h-8 rounded-lg bg-[#f1c232]/15 text-[#f1c232] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon name={item.icon} class="w-4 h-4" />
+                </span>
+                <span>
+                  <span class="block text-sm font-semibold text-white group-hover/item:text-[#f1c232] transition-colors">
+                    {item.label}
+                  </span>
+                  <span class="block text-xs text-slate-300 leading-snug mt-0.5">
+                    {item.description}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <a
+          href="/portofolio"
+          class:list={[
+            'px-2.5 2xl:px-3.5 py-2.5 rounded-full transition-colors duration-200 hover:text-[#f1c232] whitespace-nowrap',
+            isActive('/portofolio') ? 'text-[#f1c232] font-medium' : 'text-[#dcdcdc]',
+          ]}
+        >
+          Portofolio &amp; Galeri
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="/artikel"
+          class:list={[
+            'px-2.5 2xl:px-3.5 py-2.5 rounded-full transition-colors duration-200 hover:text-[#f1c232] whitespace-nowrap',
+            isActive('/artikel') ? 'text-[#f1c232] font-medium' : 'text-[#dcdcdc]',
+          ]}
+        >
+          Artikel / Blog
+        </a>
+      </li>
+    </ul>
+
+    <!-- Sisi Kanan: CTA Utama (seminarkits.id pill style) + Hamburger -->
+    <div class="flex items-center gap-3 sm:gap-3.5 shrink-0">
+      <a
+        href={whatsappQuickUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 transition-all shadow-sm whitespace-nowrap"
+      >
+        <span class="sm:hidden">Konsultasi</span>
+        <span class="hidden sm:inline">Konsultasi Gratis</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        class="xl:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#dcdcdc] hover:text-[#f1c232] hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Navigation Drawer (mengadopsi overlay & panel navy seminarkits.id) -->
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-50 hidden xl:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu Mobile"
+>
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+
+  <div class="relative z-10 flex flex-col h-full p-4 pt-3">
+    <div class="flex justify-end mb-3">
+      <button
+        type="button"
+        id="mobile-menu-close"
+        aria-label="Tutup menu navigasi"
+        class="w-10 h-10 rounded-full bg-[#060606] text-white border border-white/15 flex items-center justify-center hover:text-[#f1c232] cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 bg-[#0a406f] rounded-2xl border border-white/15 p-6 overflow-y-auto shadow-2xl flex flex-col justify-between gap-6">
+      <div class="space-y-3.5">
+        <a
+          href="/"
+          class:list={[
+            'flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-medium transition-colors',
+            isActive('/') ? 'bg-white/10 text-[#f1c232]' : 'text-white hover:bg-white/10',
+          ]}
+        >
+          <span>Beranda</span>
+        </a>
+
+        <a
+          href="/tentang"
+          class:list={[
+            'flex items-center px-4 py-3.5 rounded-xl text-base font-medium transition-colors',
+            isActive('/tentang') ? 'bg-white/10 text-[#f1c232]' : 'text-white hover:bg-white/10',
+          ]}
+        >
+          Tentang Kami
+        </a>
+
+        <!-- Accordion Paket Outbound -->
+        <div class="rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-3.5 text-base font-medium text-white hover:bg-white/10 rounded-xl">
+            <a href="/paket" class="flex-1">Paket Outbound</a>
+            <button
+              type="button"
+              data-accordion-toggle="mobile-pkg-sub"
+              aria-expanded="false"
+              aria-label="Tampilkan sub-menu Paket Outbound"
+              class="w-8 h-8 rounded-full bg-[#f1c232]/15 text-[#f1c232] flex items-center justify-center cursor-pointer"
+            >
+              <Icon name="chevron-down" class="w-4 h-4 transition-transform duration-200" />
+            </button>
+          </div>
+          <div id="mobile-pkg-sub" class="hidden pl-4 pr-2 pb-2 space-y-1.5 mt-1 border-l-2 border-[#f1c232]/40 ml-4">
+            {NAV_PACKAGES.map((item) => (
+              <a
+                href={item.href}
+                class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-white/10 hover:text-[#f1c232]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Accordion Destinasi -->
+        <div class="rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-3 text-base font-medium text-white hover:bg-white/10 rounded-xl">
+            <a href="/destinasi" class="flex-1">Destinasi / Lokasi</a>
+            <button
+              type="button"
+              data-accordion-toggle="mobile-dest-sub"
+              aria-expanded="false"
+              aria-label="Tampilkan sub-menu Destinasi"
+              class="w-8 h-8 rounded-full bg-[#f1c232]/15 text-[#f1c232] flex items-center justify-center cursor-pointer"
+            >
+              <Icon name="chevron-down" class="w-4 h-4 transition-transform duration-200" />
+            </button>
+          </div>
+          <div id="mobile-dest-sub" class="hidden pl-4 pr-2 pb-2 space-y-1.5 mt-1 border-l-2 border-[#f1c232]/40 ml-4">
+            {NAV_DESTINATIONS.map((item) => (
+              <a
+                href={item.href}
+                class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-white/10 hover:text-[#f1c232]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <a
+          href="/portofolio"
+          class:list={[
+            'flex items-center px-4 py-3.5 rounded-xl text-base font-medium transition-colors',
+            isActive('/portofolio') ? 'bg-white/10 text-[#f1c232]' : 'text-white hover:bg-white/10',
+          ]}
+        >
+          Portofolio &amp; Galeri
+        </a>
+
+        <a
+          href="/artikel"
+          class:list={[
+            'flex items-center px-4 py-3.5 rounded-xl text-base font-medium transition-colors',
+            isActive('/artikel') ? 'bg-white/10 text-[#f1c232]' : 'text-white hover:bg-white/10',
+          ]}
+        >
+          Artikel / Blog
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-white/15 space-y-3">
+        <a
+          href={whatsappQuickUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold py-3.5 px-5 text-sm shadow-lg"
+        >
+          <Icon name="whatsapp" class="w-4 h-4" />
+          <span>Konsultasi Gratis via WhatsApp</span>
+        </a>
+        <p class="text-center text-xs text-slate-300">
+          {SITE.hours}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const navbar = document.getElementById('main-navbar');
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!navbar) return;
+      if (window.scrollY > 20) navbar.classList.add('is-scrolled');
+      else navbar.classList.remove('is-scrolled');
+    },
+    { passive: true }
+  );
+
+  // Mobile drawer
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+  function setDrawer(open: boolean) {
+    if (!drawer || !toggleBtn) return;
+    drawer.classList.toggle('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  toggleBtn?.addEventListener('click', () => setDrawer(true));
+  closeBtn?.addEventListener('click', () => setDrawer(false));
+  backdrop?.addEventListener('click', () => setDrawer(false));
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setDrawer(false));
+  });
+
+  document.querySelectorAll('[data-accordion-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-accordion-toggle');
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      const isHidden = target.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      const svg = btn.querySelector('svg');
+      if (svg) svg.style.transform = isHidden ? '' : 'rotate(180deg)';
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setDrawer(false);
+    }
+  });
+</script>

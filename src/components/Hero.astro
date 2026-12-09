@@ -1,0 +1,115 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const waHeroUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin NusaKarsa Outbound, saya tertarik berkonsultasi mengenai paket outbound untuk tim kami.'
+)}`;
+---
+
+<section class="relative bg-gradient-to-br from-[#062540] via-[#072d44] to-[#0a3a3a] text-white overflow-hidden">
+  <!-- Subtle ambient glow -->
+  <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-[#f1c232]/10 blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 lg:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+      <!-- GAMBAR HERO DI SEBELAH KIRI (Sesuai Permintaan User) -->
+      <div class="lg:col-span-6 order-1">
+        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900 group">
+          <img
+            src="/images/hero-outbound.jpg"
+            alt="Peserta corporate outbound dan team building NusaKarsa berkolaborasi di alam terbuka"
+            class="w-full h-[270px] sm:h-[360px] lg:h-[430px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+            loading="eager"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent"></div>
+
+          <!-- Floating Badge Info inside Hero Visual -->
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-3 bg-[#060606]/85 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#f1c232] text-[#060606] flex items-center justify-center shrink-0">
+                <Icon name="award" class="w-5 h-5" />
+              </span>
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-white leading-tight">Trainer Bersertifikat BNSP</p>
+                <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">350+ Event Korporat &amp; Instansi Sukses</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-400/25">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Safety Grade A
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTEN HEADLINE & CTA DI SEBELAH KANAN -->
+      <div class="lg:col-span-6 order-2 space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#f1c232]">
+          <Icon name="sparkles" class="w-4 h-4 shrink-0" />
+          <span>Partner Resmi Outbound, Team Building &amp; Adventure</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.18] text-white">
+          Bangun Sinergi Tim Lebih Solid dengan Pengalaman Outbound Tak Terlupakan
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+          Layanan program outbound custom untuk perusahaan, BUMN, instansi pemerintahan, sekolah, hingga komunitas. Dipandu fasilitator bersertifikat di destinasi pegunungan &amp; sungai terbaik Indonesia.
+        </p>
+
+        <!-- Dual CTA sesuai PRD 5.1 -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+          <a
+            href="#katalog"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold px-7 py-3.5 text-sm sm:text-base shadow-lg transition-all"
+          >
+            <span>Lihat Paket Outbound</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+
+          <a
+            href={waHeroUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 text-sm sm:text-base transition-all"
+          >
+            <Icon name="whatsapp" class="w-4 h-4 text-emerald-400" />
+            <span>Hubungi via WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Secondary link & quick stats -->
+        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-6 sm:gap-8">
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">25+</p>
+              <p class="text-xs text-slate-300">Lokasi Mitra</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">98%</p>
+              <p class="text-xs text-slate-300">Kepuasan Klien</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">100%</p>
+              <p class="text-xs text-slate-300">Safety &amp; Asuransi</p>
+            </div>
+          </div>
+
+          <a
+            href="/katalog-pdf"
+            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#f1c232] hover:underline"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span>Download Katalog PDF 2026</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

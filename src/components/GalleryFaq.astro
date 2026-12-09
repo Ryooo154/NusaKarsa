@@ -1,0 +1,179 @@
+---
+import { FAQS } from '../data/site';
+import Icon from './Icon.astro';
+
+const GALLERY_PHOTOS = [
+  {
+    src: '/images/hero-outbound.jpg',
+    caption: 'Corporate Gathering & Synergy Games — 120 Peserta di Batu',
+  },
+  {
+    src: '/images/pkg-adventure.jpg',
+    caption: 'Ekspedisi Rafting Sungai — Pengarungan Seru & Aman',
+  },
+  {
+    src: '/images/gallery-offroad.jpg',
+    caption: 'Jeep Offroad Adventure — Eksplorasi Jalur Pegunungan',
+  },
+  {
+    src: '/images/pkg-fun-gathering.jpg',
+    caption: 'Fun Outbound Competition — Tarik Tambang & Energizer',
+  },
+  {
+    src: '/images/pkg-ldks.jpg',
+    caption: 'LDKS & Pendidikan Karakter Siswa di Alam Terbuka',
+  },
+  {
+    src: '/images/pkg-camping.jpg',
+    caption: 'Camping Hutan Pinus & Malam Keakraban Api Unggun',
+  },
+];
+---
+
+<section id="galeri-faq" class="py-16 sm:py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-20">
+    <!-- Galeri Dokumentasi dengan Lightbox -->
+    <div>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="space-y-2">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            Dokumentasi Nyata
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Galeri Keseruan Kegiatan Terbaru
+          </h2>
+        </div>
+        <a href="/portofolio" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
+          <span>Lihat Semua Portofolio</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        {GALLERY_PHOTOS.map((photo, idx) => (
+          <button
+            type="button"
+            data-lightbox-trigger={idx}
+            data-lightbox-src={photo.src}
+            data-lightbox-caption={photo.caption}
+            class="group relative rounded-2xl overflow-hidden bg-slate-200 aspect-[4/3] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f1c232]"
+          >
+            <img
+              src={photo.src}
+              alt={photo.caption}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
+              <p class="text-xs sm:text-sm font-medium text-white leading-snug">{photo.caption}</p>
+              <span class="shrink-0 w-7 h-7 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center text-xs">
+                +
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Accordion FAQ (PRD 5.6) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-5 space-y-3">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+          Tanya Jawab
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Pertanyaan yang Sering Diajukan (FAQ)
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Informasi seputar minimal peserta, skema pembayaran/DP, antisipasi cuaca hujan, hingga perlindungan asuransi kegiatan.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 space-y-3">
+        {FAQS.map((faq, idx) => (
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              data-faq-btn
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+            >
+              <span>{faq.question}</span>
+              <Icon name="chevron-down" class="w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" />
+            </button>
+            <div class:list={['px-5 pb-4 text-sm text-slate-600 leading-relaxed', idx !== 0 && 'hidden']}>
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div
+  id="gallery-lightbox"
+  class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Pratinjau Foto Galeri"
+>
+  <button
+    type="button"
+    id="lightbox-close"
+    aria-label="Tutup pratinjau"
+    class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl cursor-pointer"
+  >
+    &times;
+  </button>
+
+  <div class="max-w-4xl w-full space-y-3">
+    <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-xl shadow-2xl" />
+    <p id="lightbox-caption" class="text-center text-sm sm:text-base text-slate-200 font-medium"></p>
+  </div>
+</div>
+
+<script>
+  // FAQ Accordion
+  document.querySelectorAll('[data-faq-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panel = btn.nextElementSibling;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel?.classList.toggle('hidden', expanded);
+      const icon = btn.querySelector('svg');
+      if (icon) icon.style.transform = expanded ? '' : 'rotate(180deg)';
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById('gallery-lightbox');
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lbCaption = document.getElementById('lightbox-caption');
+  const lbClose = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('[data-lightbox-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-lightbox-src') || '';
+      const cap = btn.getAttribute('data-lightbox-caption') || '';
+      if (lbImg) {
+        lbImg.src = src;
+        lbImg.alt = cap;
+      }
+      if (lbCaption) lbCaption.textContent = cap;
+      lb?.classList.remove('hidden');
+      lb?.classList.add('flex');
+    });
+  });
+
+  function closeLb() {
+    lb?.classList.add('hidden');
+    lb?.classList.remove('flex');
+  }
+  lbClose?.addEventListener('click', closeLb);
+  lb?.addEventListener('click', (e) => {
+    if (e.target === lb) closeLb();
+  });
+</script>

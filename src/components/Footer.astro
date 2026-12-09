@@ -1,0 +1,90 @@
+---
+import { SITE, NAV_PACKAGES } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<footer class="bg-[#061829] text-slate-300 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <!-- Brand & Intro -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-amber-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-[#060606]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+            </svg>
+          </span>
+          <span class="text-white font-extrabold tracking-wider text-lg uppercase">
+            {SITE.brandName}
+          </span>
+        </a>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+          Penyedia jasa outbound, corporate team building, gathering, rafting, offroad, LDKS sekolah, dan camping profesional dengan fasilitator bersertifikat BNSP.
+        </p>
+        <div class="flex items-center gap-3 pt-1">
+          <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#f1c232] hover:text-[#060606] flex items-center justify-center transition-colors text-xs font-bold">
+            IG
+          </a>
+          <a href={SITE.socials.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#f1c232] hover:text-[#060606] flex items-center justify-center transition-colors text-xs font-bold">
+            TT
+          </a>
+          <a href={SITE.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#f1c232] hover:text-[#060606] flex items-center justify-center transition-colors text-xs font-bold">
+            YT
+          </a>
+        </div>
+      </div>
+
+      <!-- Paket Populer -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Paket Outbound</h3>
+        <ul class="space-y-2.5 text-sm">
+          {NAV_PACKAGES.map((item) => (
+            <li>
+              <a href={item.href} class="text-slate-400 hover:text-[#f1c232] transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Navigasi Cepat -->
+      <div class="lg:col-span-2 space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Navigasi</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/" class="text-slate-400 hover:text-[#f1c232] transition-colors">Beranda</a></li>
+          <li><a href="/destinasi" class="text-slate-400 hover:text-[#f1c232] transition-colors">Destinasi / Lokasi</a></li>
+          <li><a href="/portofolio" class="text-slate-400 hover:text-[#f1c232] transition-colors">Portofolio &amp; Galeri</a></li>
+          <li><a href="/tentang" class="text-slate-400 hover:text-[#f1c232] transition-colors">Tentang Kami</a></li>
+          <li><a href="/artikel" class="text-slate-400 hover:text-[#f1c232] transition-colors">Artikel / Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Kontak & Basecamp -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Kontak &amp; Basecamp</h3>
+        <ul class="space-y-3 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <Icon name="map-pin" class="w-4 h-4 text-[#f1c232] shrink-0 mt-0.5" />
+            <span>{SITE.address}</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Icon name="whatsapp" class="w-4 h-4 text-emerald-400 shrink-0" />
+            <a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+              {SITE.whatsappDisplay}
+            </a>
+          </li>
+          <li class="text-xs text-slate-400">
+            <strong class="text-slate-300 block mb-0.5">Jam Operasional:</strong>
+            {SITE.hours}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>&copy; 2026 {SITE.brandName} Outbound. Seluruh hak cipta dilindungi.</p>
+      <p>Mendukung SPK Korporat, Instansi Pemerintah &amp; Faktur Pajak Resmi.</p>
+    </div>
+  </div>
+</footer>

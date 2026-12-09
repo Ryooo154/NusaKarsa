@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom utility tokens harmonizing seminarkits.id navbar & outbound palette */
+:root {
+  --nav-pill-bg: #060606;
+  --nav-dropdown-bg: #0a406f;
+  --nav-accent: #f1c232;
+  --nav-text: #dcdcdc;
+  --hero-bg: #062540;
+  --outbound-emerald: #0f766e;
+}
+
+.navbar-pill {
+  background-color: var(--nav-pill-bg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar-pill.is-scrolled {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.nav-dropdown-panel {
+  background-color: var(--nav-dropdown-bg);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
+}

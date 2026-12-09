@@ -1,0 +1,161 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { ARTICLES, type Article } from '../../data/articles';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const relatedArticles = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+const waShareUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  `Halo Admin NusaKarsa, saya baru saja membaca artikel "${article.title}" dan ingin berkonsultasi untuk acara tim kami.`
+)}`;
+---
+
+<Layout
+  title={`${article.title} — Blog NusaKarsa Outbound`}
+  description={article.excerpt}
+  currentPath={`/artikel/${article.slug}`}
+>
+  <article>
+    <!-- Header Artikel -->
+    <header class="bg-[#062540] text-white pt-28 sm:pt-32 pb-14">
+      <div class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 space-y-5">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-[#f1c232]">Beranda</a>
+          <span>/</span>
+          <a href="/artikel" class="hover:text-[#f1c232]">Artikel</a>
+          <span>/</span>
+          <span class="text-[#f1c232] font-semibold truncate max-w-[220px] sm:max-w-none">{article.category}</span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <span class="px-3 py-1 rounded-full bg-[#f1c232] text-[#060606] font-bold">
+            {article.category}
+          </span>
+          <span class="text-slate-300">{article.publishedAt}</span>
+          <span class="text-slate-400">&bull;</span>
+          <span class="text-slate-300">{article.readTime}</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-tight">
+          {article.title}
+        </h1>
+
+        <div class="flex items-center gap-3 pt-2">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center font-bold text-emerald-300 text-sm">
+            {article.author.charAt(0)}
+          </div>
+          <div>
+            <p class="text-sm font-bold text-white">{article.author}</p>
+            <p class="text-xs text-slate-300">{article.authorRole}</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Artikel -->
+    <div class="py-12 sm:py-16 bg-white">
+      <div class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+        <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200">
+          <img
+            src={article.image}
+            alt={article.title}
+            class="w-full h-[240px] sm:h-[400px] object-cover"
+          />
+        </div>
+
+        <!-- Ringkasan / Key Takeaway -->
+        <div class="rounded-2xl bg-emerald-50 border-l-4 border-emerald-600 p-5 sm:p-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5">Poin Penting</p>
+          <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+            {article.callout}
+          </p>
+        </div>
+
+        <!-- Isi Artikel -->
+        <div class="space-y-8">
+          {article.sections.map((sec) => (
+            <section class="space-y-3.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                {sec.heading}
+              </h2>
+              {sec.paragraphs.map((p) => (
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  {p}
+                </p>
+              ))}
+              {sec.bullets && (
+                <ul class="space-y-2 pt-1 pl-1">
+                  {sec.bullets.map((b) => (
+                    <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
+                      <Icon name="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+
+        <!-- CTA Konsultasi Dalam Artikel -->
+        <div class="rounded-2xl bg-[#062540] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <h3 class="text-lg sm:text-xl font-extrabold">Butuh Rekomendasi Program Outbound?</h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Konsultasikan langsung jumlah peserta &amp; destinasi dengan tim trainer kami.
+            </p>
+          </div>
+          <a
+            href={waShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold px-6 py-3 text-sm"
+          >
+            <Icon name="whatsapp" class="w-4 h-4" />
+            <span>Konsultasi Gratis</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Artikel Terkait -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-16 pt-12 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Artikel Lainnya</h2>
+          <a href="/artikel" class="text-sm font-semibold text-emerald-700 hover:underline">
+            Semua Artikel &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedArticles.map((rel) => (
+            <a
+              href={`/artikel/${rel.slug}`}
+              class="rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col bg-white"
+            >
+              <div class="h-44 overflow-hidden bg-slate-200">
+                <img src={rel.image} alt={rel.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              </div>
+              <div class="p-5 space-y-2">
+                <span class="text-[11px] font-bold text-emerald-700">{rel.category} &bull; {rel.readTime}</span>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+                  {rel.title}
+                </h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

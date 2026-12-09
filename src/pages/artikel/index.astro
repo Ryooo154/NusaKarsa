@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { ARTICLES } from '../../data/articles';
+---
+
+<Layout
+  title="Artikel & Panduan Outbound — NusaKarsa Outbound"
+  description="Kumpulan artikel tips outbound, panduan HRD memilih team building, rekomendasi lokasi sejuk, dan standar keselamatan rafting."
+  currentPath="/artikel"
+>
+  <section class="bg-[#062540] text-white pt-28 sm:pt-32 pb-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-4">
+      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-300 flex items-center gap-2">
+        <a href="/" class="hover:text-[#f1c232]">Beranda</a>
+        <span>/</span>
+        <span class="text-[#f1c232] font-semibold">Artikel / Blog</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+        Artikel, Tips &amp; Panduan Outbound
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+        Wawasan praktis untuk panitia acara, tim HRD, dan sekolah dalam merancang kegiatan luar ruang yang aman dan berkesan.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
+      <!-- Search Bar Artikel -->
+      <div class="max-w-xl">
+        <label for="blog-search-input" class="sr-only">Cari artikel atau tips outbound</label>
+        <div class="relative flex items-center">
+          <Icon name="search" class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none" />
+          <input
+            id="blog-search-input"
+            type="search"
+            placeholder="Cari artikel, lokasi, tips outbound, atau keselamatan..."
+            class="w-full rounded-full bg-white border border-slate-200 pl-12 pr-5 py-3.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 shadow-sm focus:outline-none focus:border-[#062540] focus:ring-2 focus:ring-[#062540]/10 transition-all"
+          />
+        </div>
+      </div>
+
+      <div id="blog-empty-state" class="hidden rounded-2xl bg-white border border-slate-200 p-10 text-center text-sm text-slate-500">
+        Tidak ada artikel yang cocok dengan kata kunci pencarian Anda.
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        {ARTICLES.map((article) => (
+          <article
+            data-art-card
+            data-art-search={`${article.title} ${article.category} ${article.excerpt}`.toLowerCase()}
+            class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col sm:flex-row group"
+          >
+            <a href={`/artikel/${article.slug}`} class="sm:w-5/12 h-52 sm:h-auto overflow-hidden bg-slate-200 shrink-0">
+              <img
+                src={article.image}
+                alt={article.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </a>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                    {article.category}
+                  </span>
+                  <span class="text-slate-400">&bull; {article.readTime}</span>
+                </div>
+                <a href={`/artikel/${article.slug}`}>
+                  <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug group-hover:text-emerald-700 transition-colors">
+                    {article.title}
+                  </h2>
+                </a>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {article.excerpt}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-500">{article.publishedAt}</span>
+                <a href={`/artikel/${article.slug}`} class="font-bold text-[#062540] hover:text-emerald-700">
+                  Baca Artikel &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const searchInput = document.getElementById('blog-search-input') as HTMLInputElement | null;
+  const cards = document.querySelectorAll('[data-art-card]');
+  const emptyState = document.getElementById('blog-empty-state');
+
+  searchInput?.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const text = card.getAttribute('data-art-search') || '';
+      const match = !q || text.includes(q);
+      card.classList.toggle('hidden', !match);
+      if (match) visibleCount++;
+    });
+
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+  });
+</script>

@@ -1,0 +1,281 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { PACKAGES, type OutboundPackage } from '../../data/packages';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return PACKAGES.map((pkg) => ({
+    params: { slug: pkg.slug },
+    props: { pkg },
+  }));
+}
+
+interface Props {
+  pkg: OutboundPackage;
+}
+
+const { pkg } = Astro.props;
+const relatedPackages = PACKAGES.filter((p) => p.slug !== pkg.slug).slice(0, 3);
+const initialWaUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  `Halo Admin NusaKarsa, saya tertarik dengan paket "${pkg.title}" (${pkg.duration}) untuk sekitar ${pkg.minPax} peserta. Mohon kirimkan proposal penawarannya.`
+)}`;
+---
+
+<Layout
+  title={`${pkg.title} — Paket Outbound NusaKarsa`}
+  description={pkg.shortDesc}
+  currentPath={`/paket/${pkg.slug}`}
+>
+  <!-- Header Detail Paket -->
+  <section class="bg-[#062540] text-white pt-28 sm:pt-32 pb-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
+      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-2">
+        <a href="/" class="hover:text-[#f1c232]">Beranda</a>
+        <span>/</span>
+        <a href="/paket" class="hover:text-[#f1c232]">Paket Outbound</a>
+        <span>/</span>
+        <span class="text-[#f1c232] font-semibold">{pkg.title}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+            <img
+              src={pkg.image}
+              alt={pkg.title}
+              class="w-full h-[260px] sm:h-[340px] object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#f1c232] text-[#060606]">
+              {pkg.category}
+            </span>
+            {pkg.badge && (
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                {pkg.badge}
+              </span>
+            )}
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            {pkg.title}
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            {pkg.fullDesc}
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-xl bg-white/10 border border-white/10 p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-slate-300">Durasi</p>
+              <p class="text-sm font-bold text-white mt-0.5">{pkg.duration}</p>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-slate-300">Min. Peserta</p>
+              <p class="text-sm font-bold text-white mt-0.5">{pkg.minPax} Pax</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1 rounded-xl bg-white/10 border border-white/10 p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-slate-300">Mulai Dari</p>
+              <p class="text-base font-extrabold text-[#f1c232] mt-0.5">{pkg.priceDisplay}/pax</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 flex items-center gap-2">
+            <Icon name="map-pin" class="w-4 h-4 text-[#f1c232] shrink-0" />
+            <span>Rekomendasi Lokasi: <strong class="text-white">{pkg.locationHighlight}</strong></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konten Detail: Fasilitas, Rundown, Tujuan, Booking Card -->
+  <section class="py-14 sm:py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Kolom Kiri (Detail Program) -->
+        <div class="lg:col-span-8 space-y-8">
+          <!-- Tujuan Program -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Tujuan &amp; Manfaat Program</h2>
+            <ul class="space-y-2.5">
+              {pkg.objectives.map((obj) => (
+                <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700">
+                  <Icon name="check" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{obj}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Fasilitas Termasuk -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Fasilitas yang Sudah Termasuk</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {pkg.facilities.map((fac) => (
+                <div class="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-100 p-3.5 text-sm text-slate-700">
+                  <Icon name="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{fac}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Contoh Rundown -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Susunan Acara (Rundown)</h2>
+              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full w-fit">
+                Dapat di-custom sesuai jadwal tim
+              </span>
+            </div>
+            <div class="space-y-4">
+              {pkg.rundown.map((step) => (
+                <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 pb-4 border-b border-slate-100 last:border-0 last:pb-0">
+                  <span class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg h-fit w-fit shrink-0">
+                    {step.time}
+                  </span>
+                  <div class="space-y-1">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">{step.activity}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{step.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Opsi Add-on -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Opsi Kebutuhan Tambahan</h2>
+            <div class="divide-y divide-slate-100">
+              {pkg.addons.map((addon) => (
+                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                  <span class="font-medium text-slate-800">{addon.name}</span>
+                  <span class="font-bold text-[#062540]">{addon.price}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (Sticky Booking Card) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-2xl border border-slate-200 shadow-lg p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Investasi Program</p>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span class="text-3xl font-extrabold text-[#062540]">{pkg.priceDisplay}</span>
+              <span class="text-sm text-slate-500">/ peserta</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Minimal pemesanan {pkg.minPax} peserta</p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="detail-pax" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Perkiraan Jumlah Peserta
+              </label>
+              <input
+                id="detail-pax"
+                type="number"
+                min={pkg.minPax}
+                max="500"
+                value={pkg.minPax}
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#062540]"
+              />
+            </div>
+
+            <div>
+              <label for="detail-date" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Rencana Bulan / Tanggal
+              </label>
+              <input
+                id="detail-date"
+                type="text"
+                placeholder="Misal: 20 Januari 2027"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#062540]"
+              />
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Estimasi Awal</span>
+              <span id="detail-estimate" class="text-base font-extrabold text-emerald-700">
+                {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(pkg.priceFrom * pkg.minPax)}
+              </span>
+            </div>
+          </div>
+
+          <a
+            id="detail-wa-btn"
+            href={initialWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold py-3.5 px-5 text-sm shadow-md transition-all"
+          >
+            <Icon name="whatsapp" class="w-5 h-5" />
+            <span>Pesan Paket Ini via WhatsApp</span>
+          </a>
+
+          <a
+            href="/katalog-pdf"
+            class="w-full inline-flex items-center justify-center rounded-full border border-slate-300 hover:border-slate-900 text-slate-800 font-semibold py-2.5 px-5 text-xs sm:text-sm transition-colors"
+          >
+            Download Katalog PDF
+          </a>
+        </aside>
+      </div>
+
+      <!-- Paket Terkait -->
+      <div class="mt-16 pt-12 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-6">Lihat Paket Outbound Lainnya</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedPackages.map((rel) => (
+            <a
+              href={`/paket/${rel.slug}`}
+              class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col"
+            >
+              <div class="h-44 overflow-hidden bg-slate-200">
+                <img src={rel.image} alt={rel.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              </div>
+              <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">{rel.category}</span>
+                  <h3 class="text-base font-bold text-slate-900 mt-1 group-hover:text-emerald-700">{rel.title}</h3>
+                </div>
+                <p class="text-sm font-extrabold text-[#062540]">Mulai {rel.priceDisplay}/pax</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ pkgTitle: pkg.title, pkgPrice: pkg.priceFrom, minPax: pkg.minPax, waNumber: SITE.whatsappNumber }}>
+  const paxInput = document.getElementById('detail-pax');
+  const dateInput = document.getElementById('detail-date');
+  const estOut = document.getElementById('detail-estimate');
+  const waBtn = document.getElementById('detail-wa-btn');
+
+  const formatIDR = (n) =>
+    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+
+  function updateLink() {
+    const pax = Math.max(1, Number(paxInput?.value) || minPax);
+    const dateText = dateInput?.value?.trim() || 'Fleksibel';
+    const total = pax * pkgPrice;
+    if (estOut) estOut.textContent = formatIDR(total);
+
+    if (waBtn) {
+      const text = `Halo Admin NusaKarsa Outbound, saya ingin memesan paket "${pkgTitle}" untuk sekitar ${pax} orang (Rencana tanggal: ${dateText}). Estimasi awal: ${formatIDR(total)}. Mohon info ketersediaan & penawaran resminya.`;
+      waBtn.setAttribute('href', `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`);
+    }
+  }
+
+  paxInput?.addEventListener('input', updateLink);
+  dateInput?.addEventListener('input', updateLink);
+</script>

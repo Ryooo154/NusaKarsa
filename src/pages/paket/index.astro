@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PackageCatalog from '../../components/PackageCatalog.astro';
+import CostEstimator from '../../components/CostEstimator.astro';
+---
+
+<Layout
+  title="Katalog Paket Outbound & Team Building — NusaKarsa Outbound"
+  description="Jelajahi daftar lengkap paket outbound corporate team building, fun gathering, adventure rafting & offroad, LDKS sekolah, dan camping 2D1N."
+  currentPath="/paket"
+>
+  <section class="bg-[#062540] text-white pt-28 sm:pt-32 pb-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-4">
+      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-300 flex items-center gap-2">
+        <a href="/" class="hover:text-[#f1c232]">Beranda</a>
+        <span>/</span>
+        <span class="text-[#f1c232] font-semibold">Paket Outbound</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+        Katalog Paket Outbound &amp; Team Building
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+        Temukan pilihan program siap pakai maupun konsep custom untuk perusahaan, instansi pemerintah, sekolah, hingga komunitas.
+      </p>
+    </div>
+  </section>
+
+  <PackageCatalog showHeading={true} />
+  <CostEstimator />
+</Layout>

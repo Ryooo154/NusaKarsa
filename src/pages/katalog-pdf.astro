@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PACKAGES } from '../data/packages';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title="Katalog Paket Outbound 2026 (Siap Cetak PDF) — NusaKarsa Outbound"
+  description="Daftar lengkap harga, fasilitas, dan spesifikasi paket outbound NusaKarsa Outbound 2026 siap simpan atau cetak ke PDF."
+  currentPath="/katalog-pdf"
+>
+  <section class="bg-slate-50 pt-28 sm:pt-32 pb-16 print:pt-4 print:bg-white">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#062540] text-white p-6 sm:p-8 rounded-3xl print:bg-white print:text-slate-900 print:border print:border-slate-300">
+        <div class="space-y-1.5">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#f1c232] print:text-emerald-700">
+            Katalog Resmi 2026
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">
+            {SITE.brandName} Outbound &amp; Team Building
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 print:text-slate-600">
+            {SITE.address} &bull; WA: {SITE.whatsappDisplay}
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="print:hidden shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#f1c232] hover:bg-[#f5cc4d] text-[#060606] font-bold px-6 py-3 text-sm cursor-pointer"
+        >
+          Simpan / Cetak PDF
+        </button>
+      </div>
+
+      <div class="space-y-5">
+        {PACKAGES.map((pkg, idx) => (
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 break-inside-avoid">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-xs font-bold text-emerald-700 uppercase">0{idx + 1}. {pkg.category}</span>
+                <h2 class="text-xl font-extrabold text-slate-900">{pkg.title}</h2>
+              </div>
+              <div class="sm:text-right">
+                <p class="text-lg font-extrabold text-[#062540]">Mulai {pkg.priceDisplay}/pax</p>
+                <p class="text-xs text-slate-500">{pkg.duration} &bull; Min. {pkg.minPax} Pax</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">{pkg.fullDesc}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              {pkg.facilities.map((f) => (
+                <p>&bull; {f}</p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,33 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const waUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo Admin NusaKarsa Outbound, saya ingin menanyakan info paket outbound & jadwal tersedia.'
+)}`;
+---
+
+<a
+  id="floating-wa"
+  href={waUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat WhatsApp NusaKarsa Outbound"
+  class="fixed bottom-5 right-5 z-40 group inline-flex items-center gap-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-4 py-3.5 shadow-[0_10px_25px_rgba(16,185,129,0.4)] transition-all duration-300 hover:scale-105 opacity-0 pointer-events-none translate-y-2 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0"
+>
+  <Icon name="whatsapp" class="w-6 h-6 shrink-0" />
+  <span class="hidden sm:inline text-sm pr-1">Chat WhatsApp</span>
+</a>
+
+<script>
+  const waBtn = document.getElementById('floating-wa');
+  function toggleWaMobile() {
+    if (!waBtn) return;
+    const scrolled = window.scrollY > 220;
+    waBtn.classList.toggle('opacity-0', !scrolled);
+    waBtn.classList.toggle('pointer-events-none', !scrolled);
+    waBtn.classList.toggle('translate-y-2', !scrolled);
+  }
+  window.addEventListener('scroll', toggleWaMobile, { passive: true });
+  toggleWaMobile();
+</script>
